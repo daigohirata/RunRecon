@@ -4,3 +4,5 @@ split_at_time
 split_at_time.o
 split_daily
 split_daily.o
+
+log/
