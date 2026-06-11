@@ -171,8 +171,8 @@ int main(int argc, char** argv) {
   fin->Close();
   
   std::cout << "Done. \n";
-  std::cout << "  before: " << tree_before->GetEntries() << "Entries." << "\n";
-  std::cout << "  after : " << tree_after->GetEntries() << "Entries." << "\n";
+  std::cout << "  before: " << tree_before->GetEntries() << " entries." << "\n";
+  std::cout << "  after : " << tree_after->GetEntries()  << " entries." << "\n";
   
   fout_after->Close();
   fout_before->Close();
