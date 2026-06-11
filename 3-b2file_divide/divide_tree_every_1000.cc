@@ -3,6 +3,7 @@
 #include <TSystem.h>
 #include <TTree.h>
 
+#include <iomanip>
 #include <iostream>
 #include <sstream>
 #include <string>
@@ -52,7 +53,7 @@ void divide_tree_every_1000(const char* inputFileName, const char* outputDir) {
     if (lastEntry >= nEntries) lastEntry = nEntries - 1;
 
     std::ostringstream outName;
-    outName << outputDir << "/" << baseName << "_" << iChunk << ".root";
+    outName << outputDir << "/" << baseName << "_" << std::setfill('0') << std::setw(2) << iChunk << ".root";
 
     std::cout << "Writing: " << outName.str() << "  entries " << firstEntry
               << " - " << lastEntry << std::endl;

@@ -9,7 +9,7 @@ fi
 
 INPUT_DIR="$1"
 OUTPUT_DIR="$2"
-MACRO="/home/nu/dhirata/RunRecon/3-b2file_divide/divide_tree_every_1000.C"
+MACRO="/home/nu/dhirata/RunRecon/3-b2file_divide/divide_tree_every_1000.cc"
 
 OUT_DIR="$OUTPUT_DIR/out"
 QUEUE="s"
