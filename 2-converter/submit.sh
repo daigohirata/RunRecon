@@ -9,7 +9,7 @@ PM_DIR="/hsm/nu/wagasci/data/run${T2K_RUN}/0-before_converter_daily/pm"
 WG_DIR="/hsm/nu/wagasci/data/run${T2K_RUN}/0-before_converter_daily/wg"
 BM_DIR="/hsm/nu/wagasci/data/run${T2K_RUN}/0-before_converter_daily/bm"
 ROOT_OUT_DIR="/hsm/nu/wagasci/data/run${T2K_RUN}/1-converter"
-OUT_DIR="$ROOT_OUT_DIR/out"
+LSF_DIR="$ROOT_OUT_DIR/out"
 LOG_DIR="$ROOT_OUT_DIR/log"
 TMP_DIR="/var/tmp"
 
@@ -20,7 +20,7 @@ GEOMETRY_DIR="/home/nu/dhirata/wg_app/WagasciMC/etc/wagasci/b2/geometry"
 QUEUE="s"
 
 # ========= prepare directories =========
-mkdir -p "$OUT_DIR" "$LOG_DIR" "$ROOT_OUT_DIR"
+mkdir -p "$LSF_DIR" "$LOG_DIR" "$ROOT_OUT_DIR"
 
 for pm_file in "$PM_DIR"/PMBSD_*.root; do
   # Safeguard for the case where the glob matches nothing
@@ -34,7 +34,7 @@ for pm_file in "$PM_DIR"/PMBSD_*.root; do
   bm_file="$BM_DIR/BMBSD_$suffix"
   suffix_no_ext="${suffix%.root}"
   wg_directory="$WG_DIR/physics_run_${suffix_no_ext}_0"
-  out_file="$OUT_DIR/Converter_BMPMWG_${suffix%.root}.out"
+  lsf_file="$LSF_DIR/Converter_BMPMWG_${suffix%.root}.log"
   log_file="$LOG_DIR/Converter_BMPMWG_${suffix%.root}.log"
   root_out_file="$ROOT_OUT_DIR/b2physics_$suffix"
 
@@ -80,7 +80,7 @@ for pm_file in "$PM_DIR"/PMBSD_*.root; do
     echo "  WG  : disabled for this PM file"
   fi
   echo "  BM  : $bm_file"
-  echo "  OUT : $out_file"
+  echo "  OUT : $lsf_file"
   echo "  LOG : $log_file"
   echo "  ROOT: $root_out_file"
 
@@ -91,7 +91,7 @@ for pm_file in "$PM_DIR"/PMBSD_*.root; do
     wallmrd_tol=1
   fi
 
-  bsub -q "$QUEUE" -o "$out_file" -N \
+  bsub -q "$QUEUE" -o "$lsf_file" -N \
     "$CONVERTER" \
     --output-file-path "$root_out_file" \
     --proton-module \

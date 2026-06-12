@@ -9,20 +9,20 @@ mkdir ${TMP_OUT_DIR}
 # ./b2split_at_time <file> <YYYY-MM-DD_HH-MM-SS> <output_dir>
 B2SPLIT="/home/nu/dhirata/RunRecon/1-split_daily/b2split_at_time"
 
-# BM dead plane handling
-${B2SPLIT} \
-  ${DATA_DIR}/b2physics_2026-01-24_00-00-00.root \
-  2026-01-24_15-29-01 \
-  ${TMP_OUT_DIR}
+# # BM dead plane handling
+# ${B2SPLIT} \
+#   ${DATA_DIR}/b2physics_2026-01-24_00-00-00.root \
+#   2026-01-24_15-29-01 \
+#   ${TMP_OUT_DIR}
 
-# FHC --> RHC
-${B2SPLIT} \
-  ${DATA_DIR}/b2physics_2026-01-28_00-00-00.root \
-  2026-01-28_12-00-00 \
-  ${TMP_OUT_DIR}
+# # FHC --> RHC
+# ${B2SPLIT} \
+#   ${DATA_DIR}/b2physics_2026-01-28_00-00-00.root \
+#   2026-01-28_12-00-00 \
+#   ${TMP_OUT_DIR}
 
 # RHC --> FHC
 ${B2SPLIT} \
-  ${DATA_DIR}/b2physics_2026-03-11_12-00-00.root \
+  ${DATA_DIR}/b2physics_2026-03-11_00-00-00.root \
   2026-03-11_12-00-00 \
   ${TMP_OUT_DIR}
