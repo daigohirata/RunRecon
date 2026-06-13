@@ -1,12 +1,21 @@
 #!/bin/bash
 
+if [ $# -ne 2 ];then
+  echo "Usage: $0 <input dir> <output dir>";
+  exit 1
+fi
+
 input_dir="$1"
-T2K_RUN=15
+output_dir="$2"
+
+if [ -z ${T2K_RUN} ]; then
+  echo "Usage) ./submit.sh <input dir> <output dir>"
+fi
 
 #########################################################
 
-LSF_LOG_DIR="/hsm/nu/wagasci/data/run${T2K_RUN}/2-recon/lsf"
-mkdir -p "$LSF_LOG_DIR"
+lsf_log_dir="${output_dir}/lsf"
+mkdir -p "$lsf_log_dir"
 
 for file in "$input_dir"/*.root; do
 
@@ -17,7 +26,7 @@ for file in "$input_dir"/*.root; do
 
   bsub \
     -q s \
-    -o "$LSF_LOG_DIR/${file_base}.log" \
-    /home/nu/dhirata/RunRecon/4-recon/run_recon.sh "$file" "${T2K_RUN}"
+    -o "$lsf_log_dir/${file_base}.log" \
+    /home/nu/dhirata/RunRecon/4-recon/run_recon.sh "${file}" "${output_dir}"
 
 done

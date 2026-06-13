@@ -8,13 +8,13 @@
 #   BMPM_track_2025-12-15_13-58-44_Run0.root
 #
 # Usage:
-#   ./merge_b2file.sh input_dir output_dir
+#   ./merge_b2file.sh <input_dir> <output_dir>
 
 set -euo pipefail
 
 if [ "$#" -ne 2 ]; then
-    echo "Usage: $0 input_dir output_dir"
-    exit 1
+  echo "Usage: $0 <input_dir> <output_dir>"
+  exit 1
 fi
 
 INPUT_DIR="$1"

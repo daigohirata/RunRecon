@@ -1,11 +1,10 @@
 #!/bin/bash
 
 input_file=$1
-T2K_RUN=$2
+OUTPUT_BASE=$2
 
 ########################################################################
 
-OUTPUT_BASE="/hsm/nu/wagasci/data/run${T2K_RUN}/2-recon"
 WAGASCI_RECON="/home/nu/dhirata/tmp/WagasciTR_fhirata/bin/WagasciRecon"
 GEOMETRY="/home/nu/dhirata/wg_app/WagasciMC/etc/wagasci/b2/geometry"
 
