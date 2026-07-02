@@ -30,7 +30,7 @@ for input_file in "$INPUT_DIR"/*.root; do
   found_file=1
 
   echo "Processing: $input_file"
-  bsub -q "$QUEUE" -o "$OUT_DIR"/$(basename "$input_file" .root).out -N root -l -b -q "${MACRO}(\"${input_file}\",\"${OUTPUT_DIR}\")"
+  bsub -q "$QUEUE" -o "$OUT_DIR"/$(basename "$input_file" .root).log -N root -l -b -q "${MACRO}(\"${input_file}\",\"${OUTPUT_DIR}\")"
 done
 
 if [ "$found_file" -eq 0 ]; then

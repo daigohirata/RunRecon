@@ -5,8 +5,8 @@ OUTPUT_BASE=$2
 
 ########################################################################
 
-WAGASCI_RECON="/home/nu/dhirata/tmp/WagasciTR_fhirata/bin/WagasciRecon"
-GEOMETRY="/home/nu/dhirata/wg_app/WagasciMC/etc/wagasci/b2/geometry"
+WAGASCI_RECON="${HOME}/local/wgbm/bin/WagasciRecon"
+GEOMETRY="/home/nu/dhirata/local/wgbm/etc/wagasci/b2/geometry"
 
 ########################################################################
 

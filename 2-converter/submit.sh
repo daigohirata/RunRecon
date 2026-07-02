@@ -2,20 +2,26 @@
 
 set -eu
 
-T2K_RUN=$1
+if [ "$#" -ne 2 ]; then
+  echo "Usage) $0 <input dir> <output dir>"
+  exit 1
+fi
+INPUT_DIR=$1
+OUTPUT_DIR=$2
 
 # ========= path settings =========
-PM_DIR="/hsm/nu/wagasci/data/run${T2K_RUN}/0-before_converter_daily/pm"
-WG_DIR="/hsm/nu/wagasci/data/run${T2K_RUN}/0-before_converter_daily/wg"
-BM_DIR="/hsm/nu/wagasci/data/run${T2K_RUN}/0-before_converter_daily/bm"
-ROOT_OUT_DIR="/hsm/nu/wagasci/data/run${T2K_RUN}/1-converter"
-LSF_DIR="$ROOT_OUT_DIR/out"
+PM_DIR="${INPUT_DIR}/pm"
+WG_DIR="${INPUT_DIR}/wg"
+BM_DIR="${INPUT_DIR}/bm"
+ROOT_OUT_DIR="${OUTPUT_DIR}"
+LSF_DIR="$ROOT_OUT_DIR/lsf"
 LOG_DIR="$ROOT_OUT_DIR/log"
 TMP_DIR="/var/tmp"
 
 # SIF="/home/nu/notani/wagasci_ana_0.2.4.sif"
-CONVERTER="/home/nu/dhirata/wg_app/WagasciCV/bin/Converter"
-GEOMETRY_DIR="/home/nu/dhirata/wg_app/WagasciMC/etc/wagasci/b2/geometry"
+# CONVERTER="/home/nu/dhirata/wg_app/WagasciCV/bin/Converter"
+CONVERTER="/home/nu/dhirata/local/wgbm/bin/Converter"
+GEOMETRY_DIR="/home/nu/dhirata/local/wgbm/etc/wagasci/b2/geometry"
 
 QUEUE="s"
 
@@ -41,7 +47,6 @@ for pm_file in "$PM_DIR"/PMBSD_*.root; do
   if [ ! -f "$bm_file" ]; then
     echo "Skip: corresponding BM file not found for $pm_base"
     echo "      expected: $bm_file"
-    continue
   fi
 
   # ========= WG option control =========
@@ -85,10 +90,12 @@ for pm_file in "$PM_DIR"/PMBSD_*.root; do
   echo "  ROOT: $root_out_file"
 
   date_part="${suffix%%_*}"   # Get YYYY-MM-DD
+  extra_args=()
   if [[ "$date_part" < "2024-06-01" ]]; then
     wallmrd_tol=0
   else
     wallmrd_tol=1
+    extra_args+=(--wagasci-jitter)
   fi
 
   bsub -q "$QUEUE" -o "$lsf_file" -N \
@@ -102,5 +109,6 @@ for pm_file in "$PM_DIR"/PMBSD_*.root; do
     --log-file-path "$log_file" \
     --temporary-dir-path "$TMP_DIR" \
     --geometry-dir-path "$GEOMETRY_DIR" \
-    --wallmrd-bcid-tolerance "$wallmrd_tol"
+    --wallmrd-bcid-tolerance "$wallmrd_tol" \
+    "${extra_args[@]}"
 done

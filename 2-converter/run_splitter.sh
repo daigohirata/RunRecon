@@ -2,7 +2,7 @@
 
 T2K_RUN=$1
 
-DATA_DIR="/hsm/nu/wagasci/dhirata/data/run${T2K_RUN}/1-converter"
+DATA_DIR="/hsm/nu/wagasci/data/run${T2K_RUN}/1-converter_wgnohit"
 TMP_OUT_DIR="${DATA_DIR}/tmp"
 mkdir ${TMP_OUT_DIR}
 
@@ -11,7 +11,8 @@ B2SPLIT="/home/nu/dhirata/RunRecon/1-split_daily/b2split_at_time"
 
 if [ ${T2K_RUN} = "13" ]; then
 
-  echo
+  echo "--> No need to split any file for Run13"
+  echo "--> exit."
 
 elif [ ${T2K_RUN} = "14" ]; then
 
